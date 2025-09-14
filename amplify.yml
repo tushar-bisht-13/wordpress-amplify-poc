@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Starting build process..."
+        - ls -la src/
+    build:
+      commands:
+        - echo "Copying static files..."
+        - cp -r src/* ./
+        - echo "Build completed successfully"
+    postBuild:
+      commands:
+        - echo "Performing post-build optimizations..."
+        - find . -name "*.html" -type f | head -5
+  artifacts:
+    baseDirectory: ./
+    files:
+      - '**/*'
+  cache:
+    paths: []
